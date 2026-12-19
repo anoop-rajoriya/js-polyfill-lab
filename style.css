@@ -1,0 +1,47 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Colors */
+  --color-main: #0a0a0a;
+  --color-invert: #f5f5f5;
+  --color-muted: #a0a0a3;
+  --color-brand: #22d3ee;
+  --color-border: #27270a;
+
+  /* Typography */
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.25rem;
+
+  /* Font Weights */
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  /* Border Radii */
+  --rounded: 4px;
+  --rounded-md: 8px;
+  --rounded-lg: 12px;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: var(--text-base);
+  font-weight: var(--font-normal);
+  background-color: var(--color-main);
+  color: var(--color-invert);
+}
