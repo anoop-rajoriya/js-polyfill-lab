@@ -1,8 +1,8 @@
 const suites = {};
-const currentSuite = null;
+let currentSuite = null;
 
 // Groups tests under a single suite name
-function describe(suiteName, fn) {
+export function describe(suiteName, fn) {
   if (!suites[suiteName]) {
     suites[suiteName] = [];
   }
@@ -14,7 +14,7 @@ function describe(suiteName, fn) {
 }
 
 // Register a single test case inside a `describe` block
-function test(testName, testFn) {
+export function test(testName, testFn) {
   if (!currentSuite) {
     throw new Error(
       `test ${testName} must be declared inside a describe() block`,
@@ -25,7 +25,7 @@ function test(testName, testFn) {
 }
 
 // Run all tests for single suite and returns structured suite report data
-function runSuite(suiteName) {
+export function runSuite(suiteName) {
   const tests = suites[suiteName];
   let passedCount = 0;
 
@@ -39,14 +39,14 @@ function runSuite(suiteName) {
         name,
         passed: true,
         error: null,
-        durationMs: Number(performance.now() - start).toFixed(2),
+        durationMs: Number((performance.now() - start).toFixed(2)),
       };
     } catch (err) {
       return {
         name,
         passed: false,
         error: err.message,
-        durationMs: Number(performance.now() - start).toFixed(2),
+        durationMs: Number((performance.now() - start).toFixed(2)),
       };
     }
   });
@@ -62,7 +62,7 @@ function runSuite(suiteName) {
 }
 
 // Run every registred suite
-function runAllSuites() {
+export function runAllSuites() {
   const reports = {};
 
   for (const suiteName of Object.keys(suites)) {
@@ -72,6 +72,6 @@ function runAllSuites() {
 }
 
 // Returns names of all registred suites
-function getSuiteNames() {
+export function getSuiteNames() {
   return Object.keys(suites);
 }

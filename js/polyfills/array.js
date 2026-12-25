@@ -8,11 +8,11 @@ function myForEach(callback, thisArgs) {
     throw new TypeError(`${callback} is not a function`);
 
   const obj = Object(this); // support object like arrays
-  const len = this.length;
+  const len = obj.length;
 
   for (let i = 0; i < len; i++) {
     if (Object.hasOwn(obj, i)) {
-      callback.call(thisArgs, obj[i], i, Array.from(obj));
+      callback.call(thisArgs, obj[i], i, obj);
     }
   }
 
@@ -27,7 +27,7 @@ function myMap(callback, thisArgs) {
     throw new TypeError(`${callback} is not a function`);
 
   const obj = Object(this); // support object like arrays
-  const len = this.length;
+  const len = obj.length;
   const res = new Array(len);
 
   for (let i = 0; i < len; i++) {
@@ -47,13 +47,13 @@ function myFilter(callback, thisArgs) {
     throw new TypeError(`${callback} is not a function`);
 
   const obj = Object(this); // support object like arrays
-  const len = this.length;
+  const len = obj.length;
   const res = [];
 
   for (let i = 0; i < len; i++) {
     if (Object.hasOwn(obj, i)) {
       const canKeep = callback.call(thisArgs, obj[i], i, obj);
-      if (canKeep == true) res.push(obj[i]);
+      if (canKeep) res.push(obj[i]);
     }
   }
 
@@ -68,7 +68,7 @@ function myReduce(callback, initialValue) {
     throw new TypeError(`${callback} is not a function`);
 
   const obj = Object(this); // support object like arrays
-  const len = this.length;
+  const len = obj.length;
 
   let k = 0;
   let accumulator = null;
