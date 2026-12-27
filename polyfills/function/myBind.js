@@ -1,0 +1,3 @@
+function myBind() {}
+
+export default {};

@@ -1,0 +1,3 @@
+function myRepeat() {}
+
+export default {};

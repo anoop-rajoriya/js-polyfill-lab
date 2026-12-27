@@ -1,0 +1,3 @@
+function myTrim() {}
+
+export default {};

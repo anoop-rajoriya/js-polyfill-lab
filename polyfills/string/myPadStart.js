@@ -1,0 +1,3 @@
+function myPadStart() {}
+
+export default {};

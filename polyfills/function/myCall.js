@@ -1,0 +1,3 @@
+function myCall() {}
+
+export default {};
