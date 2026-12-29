@@ -3,7 +3,7 @@ import myMap from "./array/myMap.js";
 import myFilter from "./array/myFilter.js";
 import myReduce from "./array/myReduce.js";
 
-const POLYFILLS = [myForEach, myMap, myFilter, myReduce];
+export const polyfillsList = [myForEach, myMap, myFilter, myReduce];
 
 function registerPolyfil(entry) {
   const { name, proto, fn } = entry;
@@ -19,11 +19,9 @@ function registerPolyfil(entry) {
   }
 }
 
-const ENTRIES = {};
+export const entries = {};
 
-for (const entry of POLYFILLS) {
+for (const entry of polyfillsList) {
   registerPolyfil(entry);
-  ENTRIES[entry.name] = entry;
+  entries[entry.name] = entry;
 }
-
-export default { ENTRIES, POLYFILLS };

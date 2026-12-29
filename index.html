@@ -3,11 +3,54 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
     <title>JS Polyfill Lab</title>
   </head>
   <body>
-    <h1>JS Polyfill Lab</h1>
+    <div class="layout">
+      <div class="drawer-wrapper" id="drawerWrapper">
+        <aside class="drawer">
+          <header class="drawer-header">
+            <h1 class="logo"><span>JS</span>Polyfill Lab</h1>
+            <button
+              class="close-drawer-btn"
+              id="closeDrawerBtn"
+              type="button"
+              aria-label="Close drawer"
+            >
+              <i class="ri-close-large-line"></i>
+            </button>
+          </header>
+          <main class="drawer-content" id="drawerContent"></main>
+        </aside>
+      </div>
+
+      <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+      <div class="main-wrapper">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              class="open-drawer-btn"
+              id="openDrawerBtn"
+              type="button"
+              aria-label="Open drawer"
+            >
+              <i class="ri-menu-4-fill"></i>
+            </button>
+            <div class="logo"><span>JS</span>Polyfill Lab</div>
+          </div>
+        </header>
+        <main class="app">
+          <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+          <div id="routeContent"></div>
+        </main>
+      </div>
+    </div>
     <script type="module" src="./app.js"></script>
   </body>
 </html>
